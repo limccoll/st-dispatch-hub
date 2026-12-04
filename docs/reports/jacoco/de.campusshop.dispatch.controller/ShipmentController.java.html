@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ShipmentController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.controller</a> &gt; <span class="el_source">ShipmentController.java</span></div><h1>ShipmentController.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.controller;
+
+import de.campusshop.dispatch.dto.ShipmentSummary;
+import de.campusshop.dispatch.service.ShipmentQueryService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/**
+ * Read and delete endpoints for registered shipments.
+ */
+@RestController
+@Tag(name = &quot;Shipments&quot;, description = &quot;Operators look up, list and delete registered shipments&quot;)
+public class ShipmentController {
+
+    private final ShipmentQueryService queries;
+
+<span class="fc" id="L28">    public ShipmentController(ShipmentQueryService queries) {</span>
+<span class="fc" id="L29">        this.queries = queries;</span>
+<span class="fc" id="L30">    }</span>
+
+    /** One shipment. The indexed shipment; 404 when unknown. */
+    @Operation(summary = &quot;Get one shipment&quot;, description = &quot;The indexed shipment from DynamoDB (no parcels).&quot;)
+    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found&quot;)
+    @ApiResponse(responseCode = &quot;404&quot;, description = &quot;SHIPMENT_NOT_FOUND&quot;)
+    @GetMapping(&quot;/shipments/{shipmentRef}&quot;)
+    public ShipmentSummary shipment(
+            @Parameter(description = &quot;Shipment reference (UUID generated at registration)&quot;, example = &quot;1f2e3d4c-5b6a-4789-8abc-def012345678&quot;)
+            @PathVariable String shipmentRef) {
+<span class="fc" id="L40">        return queries.find(shipmentRef);</span>
+    }
+
+    /** Archived manifest. The manifest exactly as the partner sent it. */
+    @GetMapping(value = &quot;/shipments/{shipmentRef}/manifest&quot;, produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary = &quot;Get the archived manifest&quot;,
+            description = &quot;The manifest exactly as the carrier sent it, byte for byte from S3 (unknown fields included).&quot;)
+    @ApiResponse(responseCode = &quot;200&quot;, description = &quot;The raw manifest&quot;)
+    @ApiResponse(responseCode = &quot;404&quot;, description = &quot;SHIPMENT_NOT_FOUND&quot;)
+    public byte[] manifest(@Parameter(description = &quot;Shipment reference (UUID generated at registration)&quot;) @PathVariable String shipmentRef) {
+<span class="fc" id="L50">        return queries.manifest(shipmentRef);</span>
+    }
+
+    /** Shipments of a carrier. Oldest dispatchDate first. */
+    @GetMapping(&quot;/carriers/{carrierId}/shipments&quot;)
+    @Operation(summary = &quot;List a carrier's shipments&quot;, description = &quot;Oldest dispatchDate first. Unknown carrier = empty list.&quot;)
+    public List&lt;ShipmentSummary&gt; carrierShipments(
+            @Parameter(description = &quot;Carrier id (UUID)&quot;, example = &quot;9c8b7a65-4d3e-4f21-9a0b-1c2d3e4f5a6b&quot;)
+            @PathVariable String carrierId) {
+<span class="fc" id="L59">        return queries.listByCarrier(carrierId);</span>
+    }
+
+    /** Delete a shipment. Removes the shipment; the archived manifest per the documented policy. */
+    @DeleteMapping(&quot;/shipments/{shipmentRef}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT) // use HttpStatus.ACCEPTED (202) if your policy keeps the archived manifest
+    @Operation(summary = &quot;Delete a shipment&quot;,
+            description = &quot;Deletion policy: removes BOTH the DynamoDB item and the archived manifest in S3, &quot;
+                    + &quot;then answers 204. The archived manifest is not retained.&quot;)
+    @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Shipment and archived manifest deleted&quot;)
+    @ApiResponse(responseCode = &quot;404&quot;, description = &quot;SHIPMENT_NOT_FOUND&quot;)
+    public void delete(@Parameter(description = &quot;Shipment reference (UUID generated at registration)&quot;) @PathVariable String shipmentRef) {
+<span class="fc" id="L71">        queries.delete(shipmentRef);</span>
+<span class="fc" id="L72">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

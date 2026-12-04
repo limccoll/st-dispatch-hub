@@ -1,0 +1,78 @@
+# CI pipeline DESIGN for the Dispatch Manifest Hub (ST LO5).
+# Not run on a runner yet (LO5 only asks for the design). The build, test, performance and
+# mutation commands have been run locally; the system job has not.
+#
+# Fast, blocking checks run on every push. Slow or noisy checks run on main or nightly.
+# No test job uses allow_failure: a failing test must stop the pipeline.
+
+stages:
+  - build
+  - test
+  - slow-checks
+  - system
+
+default:
+  image: maven:3.9-eclipse-temurin-21
+  cache:
+    paths:
+      - .m2/repository
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+# 1. does it compile?
+build:
+  stage: build
+  script:
+    - ./mvnw -B compile
+
+# 2. every push: unit + integration + R9 concurrency (x100) + coverage gate (line >= 90%, branch >= 85%)
+#    R7 is left out here because shared runners give noisy timings.
+test:
+  stage: test
+  script:
+    - ./mvnw -B verify -Dtest='!R7TimingTest' -Dsurefire.failIfNoSpecifiedTests=false
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+    paths:
+      - target/site/jacoco/
+
+# 3a. R7 response time (p95 <= 50 ms) on main only, on a dedicated runner so timings mean something
+performance:
+  stage: slow-checks
+  tags: [perf]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - ./mvnw -B test -Dtest=R7TimingTest -Djacoco.skip=true
+
+# 3b. mutation testing nightly (slow): fails below a 90% mutation score
+mutation:
+  stage: slow-checks
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - ./mvnw -B test-compile org.pitest:pitest-maven:mutationCoverage -DmutationThreshold=90
+  artifacts:
+    when: always
+    paths:
+      - target/pit-reports/
+
+# 4. system smoke test on main: build the image, start LocalStack + the reference tariff
+#    service, POST a manifest and check the stored shipment (the ILP dry run script)
+system:
+  stage: system
+  image: docker:27
+  services:
+    - docker:27-dind
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - apk add --no-cache bash curl openjdk21 maven
+  script:
+    - ./dry_run.sh --timeout 120
+
+# Planned, not built yet (LO4 gap): run R9ConcurrencyTest against LocalStack's DynamoDB
+# once the guard-item fix exists in DynamoShipmentRepository.

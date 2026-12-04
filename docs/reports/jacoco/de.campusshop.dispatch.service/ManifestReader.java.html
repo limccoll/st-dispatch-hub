@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ManifestReader.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.service</a> &gt; <span class="el_source">ManifestReader.java</span></div><h1>ManifestReader.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.service;
+
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.MapperFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import de.campusshop.dispatch.dto.DispatchManifest;
+import de.campusshop.dispatch.exception.ManifestValidationException;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validator;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+/**
+ * Parses and validates the raw request bytes. The controller keeps the bytes for the archive and
+ * passes them here, so the archived manifest is never a re-serialised DTO.
+ */
+@Component
+public class ManifestReader {
+
+    private final ObjectMapper objectMapper;
+    private final Validator validator;
+
+<span class="fc" id="L29">    public ManifestReader(ObjectMapper objectMapper, Validator validator) {</span>
+        // stricter copy of the mapper, only for manifests (global would hit tariff responses too)
+        //   trailing tokens -&gt; &quot;{...} junk&quot; is a 400
+        //   duplicate keys  -&gt; two &quot;manifestNo&quot; keys is a 400
+        //   no coercion     -&gt; &quot;weightKg&quot;: &quot;2.5&quot; is a 400
+<span class="fc" id="L34">        this.objectMapper = objectMapper.copy()</span>
+<span class="fc" id="L35">                .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)</span>
+<span class="fc" id="L36">                .enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)</span>
+<span class="fc" id="L37">                .configure(MapperFeature.ALLOW_COERCION_OF_SCALARS, false);</span>
+<span class="fc" id="L38">        this.validator = validator;</span>
+<span class="fc" id="L39">    }</span>
+
+    /**
+     * @throws IOException                 when the bytes are not readable JSON for a manifest
+     * @throws ManifestValidationException when a field fails validation
+     */
+    public DispatchManifest read(byte[] body) throws IOException {
+        // blank / &quot;null&quot;       -&gt; MALFORMED
+        // parse                 -&gt; wrong types = VALIDATION_FAILED
+        // date must be a string -&gt; else VALIDATION_FAILED
+        // bean validation       -&gt; VALIDATION_FAILED
+        // ok                    -&gt; manifest
+
+        // whitespace-only came back as VALIDATION_FAILED and &quot;null&quot; as a 500
+        // both are just unreadable -&gt; MALFORMED (fully empty is caught by spring first)
+<span class="pc bpc" id="L54" title="1 of 4 branches missed.">        if (body == null || new String(body, StandardCharsets.UTF_8).isBlank()) {</span>
+<span class="fc" id="L55">            throw new JsonParseException(null, &quot;Manifest body is empty&quot;);</span>
+        }
+<span class="fc" id="L57">        DispatchManifest manifest = objectMapper.readValue(body, DispatchManifest.class);</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (manifest == null) {</span>
+<span class="fc" id="L59">            throw new JsonParseException(null, &quot;Manifest body is null&quot;);</span>
+        }
+        // @JsonFormat misses the array form [2026,11,20], so check its a string
+<span class="fc" id="L62">        JsonNode dispatchDate = objectMapper.readTree(body).get(&quot;dispatchDate&quot;);</span>
+<span class="pc bpc" id="L63" title="2 of 6 branches missed.">        if (dispatchDate != null &amp;&amp; !dispatchDate.isNull() &amp;&amp; !dispatchDate.isTextual()) {</span>
+<span class="fc" id="L64">            throw new ManifestValidationException(List.of(&quot;dispatchDate: must be an ISO date string (YYYY-MM-DD)&quot;));</span>
+        }
+<span class="fc" id="L66">        List&lt;String&gt; violations = validator.validate(manifest).stream()</span>
+<span class="fc" id="L67">                .map(ManifestReader::describe)</span>
+<span class="fc" id="L68">                .sorted()</span>
+<span class="fc" id="L69">                .toList();</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (!violations.isEmpty()) {</span>
+<span class="fc" id="L71">            throw new ManifestValidationException(violations);</span>
+        }
+<span class="fc" id="L73">        return manifest;</span>
+    }
+
+    private static String describe(ConstraintViolation&lt;DispatchManifest&gt; violation) {
+<span class="fc" id="L77">        return violation.getPropertyPath() + &quot;: &quot; + violation.getMessage();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

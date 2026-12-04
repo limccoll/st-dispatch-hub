@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SimulationTariffClient.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.client</a> &gt; <span class="el_source">SimulationTariffClient.java</span></div><h1>SimulationTariffClient.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.client;
+
+import de.campusshop.dispatch.model.Tariff;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
+import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * In-process tariffs for offline development and tests ({@code tariff-service.mode=simulation}).
+ * Produces the same values as the default catalog of the reference tariff service for
+ * {@code TRF-1} … {@code TRF-500}; any other code is unknown.
+ */
+@Component
+// exact opposite of RestTariffClient's check so only one client ever exists
+// (@ConditionalOnProperty ignored case, so &quot;Simulation&quot; created both and startup failed)
+@ConditionalOnExpression(&quot;'${tariff-service.mode:rest}' == 'simulation'&quot;)
+<span class="fc" id="L21">public class SimulationTariffClient implements TariffClient {</span>
+
+<span class="fc" id="L23">    private static final Pattern CODE = Pattern.compile(&quot;TRF-(\\d+)&quot;);</span>
+
+<span class="fc" id="L25">    private static final String[] NAMES = {&quot;Economy&quot;, &quot;Standard&quot;, &quot;Express&quot;, &quot;Freight&quot;};</span>
+<span class="fc" id="L26">    private static final String[] BASE_FEES = {&quot;3.00&quot;, &quot;4.50&quot;, &quot;6.00&quot;, &quot;12.00&quot;};</span>
+<span class="fc" id="L27">    private static final String[] PRICES_PER_KG = {&quot;0.80&quot;, &quot;1.20&quot;, &quot;2.00&quot;, &quot;0.60&quot;};</span>
+<span class="fc" id="L28">    private static final String[] SURCHARGES = {&quot;0.05&quot;, &quot;0.10&quot;, &quot;0.15&quot;, &quot;0.08&quot;};</span>
+
+    @Override
+    public Optional&lt;Tariff&gt; findTariff(String tariffCode) {
+<span class="fc" id="L32">        Matcher matcher = CODE.matcher(tariffCode);</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (!matcher.matches()) {</span>
+<span class="fc" id="L34">            return Optional.empty();</span>
+        }
+<span class="fc" id="L36">        int n = Integer.parseInt(matcher.group(1));</span>
+<span class="fc bfc" id="L37" title="All 4 branches covered.">        if (n &lt; 1 || n &gt; 500) {</span>
+<span class="fc" id="L38">            return Optional.empty();</span>
+        }
+<span class="fc" id="L40">        int tier = n % NAMES.length;</span>
+<span class="fc" id="L41">        int step = n / NAMES.length;</span>
+<span class="fc" id="L42">        BigDecimal baseFee = new BigDecimal(BASE_FEES[tier]).add(new BigDecimal(&quot;0.10&quot;).multiply(BigDecimal.valueOf(step % 10)));</span>
+<span class="fc" id="L43">        BigDecimal pricePerKg = new BigDecimal(PRICES_PER_KG[tier]).add(new BigDecimal(&quot;0.05&quot;).multiply(BigDecimal.valueOf(step % 5)));</span>
+<span class="fc" id="L44">        return Optional.of(new Tariff(tariffCode, NAMES[tier], baseFee, pricePerKg, new BigDecimal(SURCHARGES[tier])));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

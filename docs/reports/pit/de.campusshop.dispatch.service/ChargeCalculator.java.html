@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ChargeCalculator.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package de.campusshop.dispatch.service;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.model.Tariff;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import org.springframework.stereotype.Component;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.RoundingMode;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Prices one parcel: {@code (baseFee + pricePerKg &#215; weightKg) &#215; (1 + fuelSurchargeRate)}, rounded</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * half-up to two decimals.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;p&#62;TODO (student): implement {@link #charge} &#8212; see CW2 spec &#167;3.3.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>@Component</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class ChargeCalculator {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public BigDecimal charge(Tariff tariff, BigDecimal weightKg) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // (base + perKg * kg) * (1 + surcharge), BigDecimal so no penny drift</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal beforeFuel = tariff.baseFee().add(tariff.pricePerKg().multiply(weightKg));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // 0.10 surcharge -&#62; times 1.10</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal fuelFactor = BigDecimal.ONE.add(tariff.fuelSurchargeRate());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // round once, at the end. check: (4.50 + 3.00) * 1.10 = 8.25</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_27'>1</a>
+<span>
+1. charge : replaced return value with null for de/campusshop/dispatch/service/ChargeCalculator::charge &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return beforeFuel.multiply(fuelFactor).setScale(2, RoundingMode.HALF_UP);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1d2046bb_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1d2046bb_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1d2046bb_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>charge<br/><b>Killed by : </b>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:specWorkedExampleTrf2NeedsRounding()]</span></span> replaced return value with null for de/campusshop/dispatch/service/ChargeCalculator::charge &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:specWorkedExampleTrf2NeedsRounding()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:roundsOnlyAtTheEnd()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:negativeSurchargeIsNotRejected()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:justBelowHalfRoundsDown()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:specWorkedExampleTrf1()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:largeValuesStayExact()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:zeroSurchargeIsJustBasePlusWeight()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:roundsHalfUpNotHalfEven()] (0 ms)</li><li>de.campusshop.dispatch.service.ChargeCalculatorTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ChargeCalculatorTest]/[method:smallestWeightIsPriced()] (0 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:failedIndexWriteRemovesTheArchivedManifest()] (3 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:archivesBeforePricingAndIndexesLast()] (3 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:cleanUpFailureStillThrowsTheOriginalError()] (6 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:unknownTariffLeavesTheParcelUnrated()] (1 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()] (2 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()] (5 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()] (10 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()] (12 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()] (33 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()] (179 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.30.2 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

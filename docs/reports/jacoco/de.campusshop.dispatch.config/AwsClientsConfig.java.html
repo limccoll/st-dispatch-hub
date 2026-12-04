@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AwsClientsConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.config</a> &gt; <span class="el_source">AwsClientsConfig.java</span></div><h1>AwsClientsConfig.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import software.amazon.awssdk.services.s3.S3Client;
+
+import java.net.URI;
+
+/**
+ * Builds the AWS SDK clients once, from configuration. Not active under the {@code inmemory}
+ * profile, where the in-memory repositories replace S3 and DynamoDB.
+ */
+@Configuration
+@Profile(&quot;!inmemory&quot;)
+public class AwsClientsConfig {
+
+    private final DispatchProperties.Aws aws;
+
+<span class="nc" id="L24">    public AwsClientsConfig(DispatchProperties properties) {</span>
+<span class="nc" id="L25">        this.aws = properties.aws();</span>
+<span class="nc" id="L26">    }</span>
+
+    @Bean
+    S3Client s3Client() {
+<span class="nc" id="L30">        return S3Client.builder()</span>
+<span class="nc" id="L31">                .endpointOverride(URI.create(aws.endpoint()))</span>
+<span class="nc" id="L32">                .region(Region.of(aws.region()))</span>
+<span class="nc" id="L33">                .credentialsProvider(credentials())</span>
+<span class="nc" id="L34">                .forcePathStyle(true) // LocalStack serves buckets by path, not by sub-domain</span>
+<span class="nc" id="L35">                .build();</span>
+    }
+
+    @Bean
+    DynamoDbClient dynamoDbClient() {
+<span class="nc" id="L40">        return DynamoDbClient.builder()</span>
+<span class="nc" id="L41">                .endpointOverride(URI.create(aws.endpoint()))</span>
+<span class="nc" id="L42">                .region(Region.of(aws.region()))</span>
+<span class="nc" id="L43">                .credentialsProvider(credentials())</span>
+<span class="nc" id="L44">                .build();</span>
+    }
+
+    private StaticCredentialsProvider credentials() {
+<span class="nc" id="L48">        return StaticCredentialsProvider.create(</span>
+<span class="nc" id="L49">                AwsBasicCredentials.create(aws.accessKey(), aws.secretKey()));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

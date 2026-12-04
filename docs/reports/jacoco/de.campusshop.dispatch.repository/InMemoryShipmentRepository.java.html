@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InMemoryShipmentRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.repository</a> &gt; <span class="el_source">InMemoryShipmentRepository.java</span></div><h1>InMemoryShipmentRepository.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.repository;
+
+import de.campusshop.dispatch.exception.DuplicateManifestException;
+import de.campusshop.dispatch.model.ShipmentItem;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * In-memory {@link ShipmentRepository} for tests and IDE runs ({@code inmemory} profile). Returns
+ * carrier listings in the same order as the DynamoDB index.
+ */
+@Repository
+@Profile(&quot;inmemory&quot;)
+<span class="fc" id="L20">public class InMemoryShipmentRepository implements ShipmentRepository {</span>
+
+<span class="fc" id="L22">    private final Map&lt;String, ShipmentItem&gt; items = new ConcurrentHashMap&lt;&gt;();</span>
+
+    @Override
+    public synchronized void put(ShipmentItem item) {
+        // check and save in one step, so two requests can't both get through (R9)
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (manifestExists(item.manifestNo())) {</span>
+<span class="fc" id="L28">            throw new DuplicateManifestException(item.manifestNo());</span>
+        }
+<span class="fc" id="L30">        items.put(item.shipmentRef(), item);</span>
+<span class="fc" id="L31">    }</span>
+
+    @Override
+    public Optional&lt;ShipmentItem&gt; get(String shipmentRef) {
+<span class="fc" id="L35">        return Optional.ofNullable(items.get(shipmentRef));</span>
+    }
+
+    @Override
+    public boolean manifestExists(String manifestNo) {
+<span class="fc" id="L40">        return items.values().stream().anyMatch(i -&gt; i.manifestNo().equals(manifestNo));</span>
+    }
+
+    @Override
+    public List&lt;ShipmentItem&gt; listByCarrier(String carrierId) {
+<span class="fc" id="L45">        return items.values().stream()</span>
+<span class="fc" id="L46">                .filter(i -&gt; i.carrierId().equals(carrierId))</span>
+<span class="fc" id="L47">                .sorted(Comparator.comparing(ShipmentItem::dispatchDate))</span>
+<span class="fc" id="L48">                .toList();</span>
+    }
+
+    @Override
+    public void remove(String shipmentRef) {
+<span class="fc" id="L53">        items.remove(shipmentRef);</span>
+<span class="fc" id="L54">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

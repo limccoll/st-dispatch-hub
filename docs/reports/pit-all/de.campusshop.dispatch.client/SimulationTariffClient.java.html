@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>SimulationTariffClient.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package de.campusshop.dispatch.client;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.model.Tariff;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import org.springframework.stereotype.Component;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Optional;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.regex.Matcher;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.regex.Pattern;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * In-process tariffs for offline development and tests ({@code tariff-service.mode=simulation}).</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Produces the same values as the default catalog of the reference tariff service for</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * {@code TRF-1} &#8230; {@code TRF-500}; any other code is unknown.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>@Component</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>// exact opposite of RestTariffClient&#39;s check so only one client ever exists</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>// (@ConditionalOnProperty ignored case, so &#34;Simulation&#34; created both and startup failed)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>@ConditionalOnExpression(&#34;&#39;${tariff-service.mode:rest}&#39; == &#39;simulation&#39;&#34;)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class SimulationTariffClient implements TariffClient {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final Pattern CODE = Pattern.compile(&#34;TRF-(\\d+)&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final String[] NAMES = {&#34;Economy&#34;, &#34;Standard&#34;, &#34;Express&#34;, &#34;Freight&#34;};</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final String[] BASE_FEES = {&#34;3.00&#34;, &#34;4.50&#34;, &#34;6.00&#34;, &#34;12.00&#34;};</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final String[] PRICES_PER_KG = {&#34;0.80&#34;, &#34;1.20&#34;, &#34;2.00&#34;, &#34;0.60&#34;};</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final String[] SURCHARGES = {&#34;0.05&#34;, &#34;0.10&#34;, &#34;0.15&#34;, &#34;0.08&#34;};</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Optional&#60;Tariff&#62; findTariff(String tariffCode) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_32'/>
+32
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_32'>1</a>
+<span>
+1. findTariff : removed call to java/util/regex/Pattern::matcher &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        Matcher matcher = CODE.matcher(tariffCode);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_33'/>
+33
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_33'>4</a>
+<span>
+1. findTariff : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+2. findTariff : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+3. findTariff : negated conditional &rarr; KILLED<br/>
+4. findTariff : removed call to java/util/regex/Matcher::matches &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (!matcher.matches()) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_34'/>
+34
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_34'>1</a>
+<span>
+1. findTariff : removed call to java/util/Optional::empty &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return Optional.empty();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_36'/>
+36
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_36'>3</a>
+<span>
+1. findTariff : removed call to java/util/regex/Matcher::group &rarr; KILLED<br/>
+2. findTariff : removed call to java/lang/Integer::parseInt &rarr; KILLED<br/>
+3. findTariff : Substituted 1 with 0 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int n = Integer.parseInt(matcher.group(1));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_37'/>
+37
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_37'>10</a>
+<span>
+1. findTariff : Substituted 500 with 501 &rarr; KILLED<br/>
+2. findTariff : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+3. findTariff : changed conditional boundary &rarr; KILLED<br/>
+4. findTariff : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+5. findTariff : negated conditional &rarr; KILLED<br/>
+6. findTariff : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+7. findTariff : negated conditional &rarr; KILLED<br/>
+8. findTariff : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+9. findTariff : Substituted 1 with 0 &rarr; KILLED<br/>
+10. findTariff : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (n &#60; 1 || n &#62; 500) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_38'/>
+38
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_38'>1</a>
+<span>
+1. findTariff : removed call to java/util/Optional::empty &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return Optional.empty();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_40'>1</a>
+<span>
+1. findTariff : Replaced integer modulus with multiplication &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int tier = n % NAMES.length;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_41'/>
+41
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_41'>1</a>
+<span>
+1. findTariff : Replaced integer division with multiplication &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int step = n / NAMES.length;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_42'/>
+42
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_42'>13</a>
+<span>
+1. findTariff : Substituted 10 with 11 &rarr; SURVIVED<br/>
+2. findTariff : replaced call to java/math/BigDecimal::multiply with argument &rarr; KILLED<br/>
+3. findTariff : Replaced BigDecimal#add with BigDecimal#subtract. &rarr; KILLED<br/>
+4. findTariff : removed call to java/math/BigDecimal::add &rarr; KILLED<br/>
+5. findTariff : replaced call to java/math/BigDecimal::add with receiver &rarr; KILLED<br/>
+6. findTariff : Replaced BigDecimal#multiply with BigDecimal#divide. &rarr; KILLED<br/>
+7. findTariff : replaced call to java/math/BigDecimal::multiply with receiver &rarr; KILLED<br/>
+8. findTariff : removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED<br/>
+9. findTariff : removed call to java/math/BigDecimal::valueOf &rarr; KILLED<br/>
+10. findTariff : removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED<br/>
+11. findTariff : replaced call to java/math/BigDecimal::add with argument &rarr; KILLED<br/>
+12. findTariff : Replaced integer modulus with multiplication &rarr; KILLED<br/>
+13. findTariff : removed call to java/math/BigDecimal::multiply &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        BigDecimal baseFee = new BigDecimal(BASE_FEES[tier]).add(new BigDecimal(&#34;0.10&#34;).multiply(BigDecimal.valueOf(step % 10)));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_43'/>
+43
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_43'>13</a>
+<span>
+1. findTariff : Substituted 5 with 6 &rarr; SURVIVED<br/>
+2. findTariff : Replaced integer modulus with multiplication &rarr; KILLED<br/>
+3. findTariff : replaced call to java/math/BigDecimal::multiply with argument &rarr; KILLED<br/>
+4. findTariff : removed call to java/math/BigDecimal::valueOf &rarr; KILLED<br/>
+5. findTariff : Replaced BigDecimal#add with BigDecimal#subtract. &rarr; KILLED<br/>
+6. findTariff : removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED<br/>
+7. findTariff : removed call to java/math/BigDecimal::multiply &rarr; KILLED<br/>
+8. findTariff : removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED<br/>
+9. findTariff : Replaced BigDecimal#multiply with BigDecimal#divide. &rarr; KILLED<br/>
+10. findTariff : replaced call to java/math/BigDecimal::add with receiver &rarr; KILLED<br/>
+11. findTariff : removed call to java/math/BigDecimal::add &rarr; KILLED<br/>
+12. findTariff : replaced call to java/math/BigDecimal::multiply with receiver &rarr; KILLED<br/>
+13. findTariff : replaced call to java/math/BigDecimal::add with argument &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        BigDecimal pricePerKg = new BigDecimal(PRICES_PER_KG[tier]).add(new BigDecimal(&#34;0.05&#34;).multiply(BigDecimal.valueOf(step % 5)));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_44'/>
+44
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_44'>4</a>
+<span>
+1. findTariff : replaced return value with Optional.empty for de/campusshop/dispatch/client/SimulationTariffClient::findTariff &rarr; KILLED<br/>
+2. findTariff : removed call to java/util/Optional::of &rarr; KILLED<br/>
+3. findTariff : removed call to de/campusshop/dispatch/model/Tariff::&#60;init&#62; &rarr; KILLED<br/>
+4. findTariff : removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return Optional.of(new Tariff(tariffCode, NAMES[tier], baseFee, pricePerKg, new BigDecimal(SURCHARGES[tier])));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_32'>32</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_32'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> removed call to java/util/regex/Pattern::matcher &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_33'>33</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_33'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/util/regex/Matcher::matches &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_34'>34</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_34'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> removed call to java/util/Optional::empty &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_36'>36</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_36'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> removed call to java/util/regex/Matcher::group &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/lang/Integer::parseInt &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> Substituted 1 with 0 &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_37'>37</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_37'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> Substituted 500 with 501 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>8.<span><b>8</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>9.<span><b>9</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> Substituted 1 with 0 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>10.<span><b>10</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_38'>38</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_38'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()]</span></span> removed call to java/util/Optional::empty &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> Replaced integer modulus with multiplication &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_41'>41</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_41'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> Replaced integer division with multiplication &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_42'>42</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_42'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::multiply with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> Replaced BigDecimal#add with BigDecimal#subtract. &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> removed call to java/math/BigDecimal::add &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::add with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> Replaced BigDecimal#multiply with BigDecimal#divide. &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>none</span></span> Substituted 10 with 11 &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.client.SimulationTariffClient,-method=findTariff,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[65],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.client.SimulationTariffClient,-method=findTariff,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[65],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.client.SimulationTariffClient,-method=findTariff,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[65],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</li> <li>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::multiply with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>8.<span><b>8</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>9.<span><b>9</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::valueOf &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>10.<span><b>10</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>11.<span><b>11</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::add with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>12.<span><b>12</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> Replaced integer modulus with multiplication &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>13.<span><b>13</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::multiply &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_43'>43</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_43'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> Replaced integer modulus with multiplication &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::multiply with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::valueOf &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> Replaced BigDecimal#add with BigDecimal#subtract. &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::multiply &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>8.<span><b>8</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> Replaced BigDecimal#multiply with BigDecimal#divide. &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>9.<span><b>9</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::add with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>10.<span><b>10</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> removed call to java/math/BigDecimal::add &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>11.<span><b>11</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::multiply with receiver &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>12.<span><b>12</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>none</span></span> Substituted 5 with 6 &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.client.SimulationTariffClient,-method=findTariff,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[85],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.client.SimulationTariffClient,-method=findTariff,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[85],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.client.SimulationTariffClient,-method=findTariff,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[85],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</li> <li>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>13.<span><b>13</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()]</span></span> replaced call to java/math/BigDecimal::add with argument &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_44'>44</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4e6cbdf1_44'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> replaced return value with Optional.empty for de/campusshop/dispatch/client/SimulationTariffClient::findTariff &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to java/util/Optional::of &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()]</span></span> removed call to de/campusshop/dispatch/model/Tariff::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>findTariff<br/><b>Killed by : </b>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</span></span> removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>CONSTRUCTOR_CALLS</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>EXPERIMENTAL_ARGUMENT_PROPAGATION</li>
+<li class='mutator'>EXPERIMENTAL_BIG_DECIMAL</li>
+<li class='mutator'>EXPERIMENTAL_BIG_INTEGER</li>
+<li class='mutator'>EXPERIMENTAL_MEMBER_VARIABLE</li>
+<li class='mutator'>EXPERIMENTAL_NAKED_RECEIVER</li>
+<li class='mutator'>EXPERIMENTAL_REMOVE_SWITCH_MUTATOR_[0-99]</li>
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INLINE_CONSTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NON_VOID_METHOD_CALLS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+<li class='mutator'>REMOVE_INCREMENTS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:catalogEdgesExist()] (0 ms)</li><li>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:matchesTheReferenceCatalog()] (0 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()] (8 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()] (13 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()] (16 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()] (45 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()] (248 ms)</li><li>de.campusshop.dispatch.client.SimulationTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.SimulationTariffClientTest]/[method:codesOutsideTheCatalogAreUnknown()] (0 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:allUnratedTotalIsZero()] (32 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.30.2 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

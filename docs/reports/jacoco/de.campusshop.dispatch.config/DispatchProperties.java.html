@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DispatchProperties.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.config</a> &gt; <span class="el_source">DispatchProperties.java</span></div><h1>DispatchProperties.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.config;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+/**
+ * Storage settings: the S3 archive bucket, the DynamoDB shipment table and the AWS / LocalStack
+ * connection. Every value comes from an environment variable (see {@code application.yml}).
+ */
+@ConfigurationProperties(prefix = &quot;dispatch&quot;)
+<span class="fc" id="L10">public record DispatchProperties(Archive archive, Shipments shipments, Aws aws) {</span>
+
+    /** @param bucket S3 bucket holding the archived manifests ({@code MANIFEST_ARCHIVE_BUCKET}) */
+<span class="fc" id="L13">    public record Archive(String bucket) {</span>
+    }
+
+    /** @param table DynamoDB shipment table ({@code SHIPMENT_TABLE}) */
+<span class="fc" id="L17">    public record Shipments(String table) {</span>
+    }
+
+    /** AWS / LocalStack connection details. */
+<span class="fc" id="L21">    public record Aws(String endpoint, String region, String accessKey, String secretKey) {</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

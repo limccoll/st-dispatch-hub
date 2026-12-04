@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>S3ManifestArchive.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.repository</a> &gt; <span class="el_source">S3ManifestArchive.java</span></div><h1>S3ManifestArchive.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.repository;
+
+import de.campusshop.dispatch.config.DispatchProperties;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+
+import java.util.Optional;
+
+/**
+ * S3 implementation of {@link ManifestArchive}. The bucket is pre-created by the environment; never
+ * create it here.
+ *
+ * &lt;p&gt;TODO (student): implement the three methods with the injected {@link S3Client} — see CW2 spec §4.1.
+ */
+@Repository
+@Profile(&quot;!inmemory&quot;)
+public class S3ManifestArchive implements ManifestArchive {
+
+    private final S3Client s3;
+    private final String bucket;
+
+<span class="fc" id="L28">    public S3ManifestArchive(S3Client s3, DispatchProperties properties) {</span>
+<span class="fc" id="L29">        this.s3 = s3;</span>
+<span class="fc" id="L30">        this.bucket = properties.archive().bucket();</span>
+<span class="fc" id="L31">    }</span>
+
+    /** PutObject: the exact bytes, content type application/json. */
+    @Override
+    public void archive(String manifestKey, byte[] manifest) {
+        // TODO: implement
+<span class="fc" id="L37">        PutObjectRequest request = PutObjectRequest.builder()</span>
+<span class="fc" id="L38">                .bucket(bucket)</span>
+<span class="fc" id="L39">                .key(manifestKey)</span>
+<span class="fc" id="L40">                .contentType(&quot;application/json&quot;)</span>
+<span class="fc" id="L41">                .build();</span>
+
+        // exact bytes the carrier sent - re-serialising would lose unknown fields
+        // like carrierInternalNotes (P3 / P5 check for it)
+<span class="fc" id="L45">        s3.putObject(request, RequestBody.fromBytes(manifest));</span>
+<span class="fc" id="L46">    }</span>
+
+    /** GetObject: the stored bytes, or empty when the key does not exist. */
+    @Override
+    public Optional&lt;byte[]&gt; fetch(String manifestKey) {
+        // TODO: implement
+<span class="fc" id="L52">        GetObjectRequest request = GetObjectRequest.builder()</span>
+<span class="fc" id="L53">                .bucket(bucket)</span>
+<span class="fc" id="L54">                .key(manifestKey)</span>
+<span class="fc" id="L55">                .build();</span>
+        try {
+<span class="fc" id="L57">            return Optional.of(s3.getObjectAsBytes(request).asByteArray());</span>
+<span class="fc" id="L58">        } catch (NoSuchKeyException e) {</span>
+            // missing -&gt; empty -&gt; 404
+<span class="fc" id="L60">            return Optional.empty();</span>
+        }
+    }
+
+    /** DeleteObject. */
+    @Override
+    public void remove(String manifestKey) {
+        // TODO: implement
+        // used by the clean-up and DELETE. deleting a missing key is fine in s3
+<span class="fc" id="L69">        s3.deleteObject(DeleteObjectRequest.builder()</span>
+<span class="fc" id="L70">                .bucket(bucket)</span>
+<span class="fc" id="L71">                .key(manifestKey)</span>
+<span class="fc" id="L72">                .build());</span>
+<span class="fc" id="L73">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

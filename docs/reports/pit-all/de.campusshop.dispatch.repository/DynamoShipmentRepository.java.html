@@ -1,0 +1,3214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>DynamoShipmentRepository.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package de.campusshop.dispatch.repository;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.config.DispatchProperties;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.model.ShipmentItem;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.model.ShipmentState;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import org.springframework.context.annotation.Profile;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import org.springframework.stereotype.Repository;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import software.amazon.awssdk.services.dynamodb.DynamoDbClient;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import software.amazon.awssdk.services.dynamodb.model.AttributeValue;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import software.amazon.awssdk.services.dynamodb.model.DeleteItemRequest;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import software.amazon.awssdk.services.dynamodb.model.GetItemRequest;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import software.amazon.awssdk.services.dynamodb.model.GetItemResponse;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import software.amazon.awssdk.services.dynamodb.model.QueryRequest;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.RoundingMode;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.Instant;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.LocalDate;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.HashMap;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Map;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Optional;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * DynamoDB implementation of {@link ShipmentRepository}. The table and both GSIs are pre-created by</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * the environment; never create them here. Use {@code GetItem} and {@code Query} only &#8212; no</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * {@code Scan}.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;ul&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;partition key {@code shipmentRef};&#60;/li&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;{@code manifest-index}: partition key {@code manifestNo} (duplicate check);&#60;/li&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;{@code carrier-dispatch-index}: partition key {@code carrierId}, sort key {@code dispatchDate}.&#60;/li&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;/ul&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;p&#62;TODO (student): implement the five methods &#8212; see CW2 spec &#167;4.2 and Appendix D.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>@Repository</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>@Profile(&#34;!inmemory&#34;)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class DynamoShipmentRepository implements ShipmentRepository {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final String MANIFEST_INDEX = &#34;manifest-index&#34;;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    static final String CARRIER_DISPATCH_INDEX = &#34;carrier-dispatch-index&#34;;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final DynamoDbClient dynamo;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final String table;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public DynamoShipmentRepository(DynamoDbClient dynamo, DispatchProperties properties) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_49'/>
+49
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_49'>1</a>
+<span>
+1. &#60;init&#62; : Removed assignment to member variable dynamo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        this.dynamo = dynamo;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_50'/>
+50
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_50'>3</a>
+<span>
+1. &#60;init&#62; : removed call to de/campusshop/dispatch/config/DispatchProperties$Shipments::table &rarr; KILLED<br/>
+2. &#60;init&#62; : removed call to de/campusshop/dispatch/config/DispatchProperties::shipments &rarr; KILLED<br/>
+3. &#60;init&#62; : Removed assignment to member variable table &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        this.table = properties.shipments().table();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void put(ShipmentItem item) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement (PutItem; write totalCharge with toPlainString())</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // types as in spec 4.2: S for text, N for numbers</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_57'/>
+57
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_57'>1</a>
+<span>
+1. put : removed call to java/util/HashMap::&#60;init&#62; &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        Map&#60;String, AttributeValue&#62; attrs = new HashMap&#60;&#62;();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_58'/>
+58
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_58'>4</a>
+<span>
+1. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+2. put : removed call to de/campusshop/dispatch/model/ShipmentItem::shipmentRef &rarr; KILLED<br/>
+3. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+4. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;shipmentRef&#34;, AttributeValue.fromS(item.shipmentRef()));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_59'/>
+59
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_59'>4</a>
+<span>
+1. put : removed call to de/campusshop/dispatch/model/ShipmentItem::manifestNo &rarr; KILLED<br/>
+2. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+3. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+4. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;manifestNo&#34;, AttributeValue.fromS(item.manifestNo()));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_60'/>
+60
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_60'>4</a>
+<span>
+1. put : removed call to de/campusshop/dispatch/model/ShipmentItem::carrierId &rarr; KILLED<br/>
+2. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+3. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+4. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;carrierId&#34;, AttributeValue.fromS(item.carrierId()));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // YYYY-MM-DD strings sort like dates, so the carrier index sorts oldest first</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_62'/>
+62
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_62'>5</a>
+<span>
+1. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+2. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+3. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+4. put : removed call to java/time/LocalDate::toString &rarr; KILLED<br/>
+5. put : removed call to de/campusshop/dispatch/model/ShipmentItem::dispatchDate &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;dispatchDate&#34;, AttributeValue.fromS(item.dispatchDate().toString()));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_63'/>
+63
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_63'>5</a>
+<span>
+1. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+2. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+3. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+4. put : removed call to java/time/Instant::toString &rarr; KILLED<br/>
+5. put : removed call to de/campusshop/dispatch/model/ShipmentItem::registeredAt &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;registeredAt&#34;, AttributeValue.fromS(item.registeredAt().toString()));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_64'/>
+64
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_64'>5</a>
+<span>
+1. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+2. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+3. put : removed call to de/campusshop/dispatch/model/ShipmentState::name &rarr; KILLED<br/>
+4. put : removed call to de/campusshop/dispatch/model/ShipmentItem::state &rarr; KILLED<br/>
+5. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;state&#34;, AttributeValue.fromS(item.state().name()));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_65'/>
+65
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_65'>5</a>
+<span>
+1. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromN &rarr; KILLED<br/>
+2. put : removed call to java/lang/String::valueOf &rarr; KILLED<br/>
+3. put : removed call to de/campusshop/dispatch/model/ShipmentItem::parcelCount &rarr; KILLED<br/>
+4. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+5. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;parcelCount&#34;, AttributeValue.fromN(String.valueOf(item.parcelCount())));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // toPlainString so it never goes out as &#34;1E+2&#34; (spec appendix D)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_67'/>
+67
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_67'>5</a>
+<span>
+1. put : removed call to de/campusshop/dispatch/model/ShipmentItem::totalCharge &rarr; KILLED<br/>
+2. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+3. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+4. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromN &rarr; KILLED<br/>
+5. put : removed call to java/math/BigDecimal::toPlainString &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;totalCharge&#34;, AttributeValue.fromN(item.totalCharge().toPlainString()));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_68'/>
+68
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_68'>4</a>
+<span>
+1. put : replaced call to java/util/Map::put with argument &rarr; KILLED<br/>
+2. put : removed call to java/util/Map::put &rarr; KILLED<br/>
+3. put : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+4. put : removed call to de/campusshop/dispatch/model/ShipmentItem::manifestKey &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        attrs.put(&#34;manifestKey&#34;, AttributeValue.fromS(item.manifestKey()));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // conditional write (week 8) - never overwrite an existing shipment</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // if it exists -&#62; exception -&#62; service cleans up s3 and returns 500</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_72'/>
+72
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_72'>2</a>
+<span>
+1. put : removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::putItem &rarr; KILLED<br/>
+2. put : removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest::builder &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        dynamo.putItem(PutItemRequest.builder()</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_73'/>
+73
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_73'>2</a>
+<span>
+1. put : removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::tableName &rarr; KILLED<br/>
+2. put : replaced call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::tableName with receiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .tableName(table)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_74'/>
+74
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_74'>2</a>
+<span>
+1. put : replaced call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::item with receiver &rarr; KILLED<br/>
+2. put : removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::item &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .item(attrs)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_75'/>
+75
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_75'>2</a>
+<span>
+1. put : removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::conditionExpression &rarr; KILLED<br/>
+2. put : replaced call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::conditionExpression with receiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .conditionExpression(&#34;attribute_not_exists(shipmentRef)&#34;)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_76'/>
+76
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_76'>1</a>
+<span>
+1. put : removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::build &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .build());</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_77'/>
+77
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_77'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_78'/>
+78
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_78'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_79'/>
+79
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_79'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_80'/>
+80
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_80'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Optional&#60;ShipmentItem&#62; get(String shipmentRef) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_81'/>
+81
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_81'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement (GetItem)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_82'/>
+82
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_82'>2</a>
+<span>
+1. get : removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::getItem &rarr; KILLED<br/>
+2. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest::builder &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        GetItemResponse response = dynamo.getItem(GetItemRequest.builder()</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_83'/>
+83
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_83'>2</a>
+<span>
+1. get : replaced call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::tableName with receiver &rarr; SURVIVED<br/>
+2. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::tableName &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                .tableName(table)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_84'/>
+84
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_84'>5</a>
+<span>
+1. get : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+2. get : removed call to java/util/Map::of &rarr; KILLED<br/>
+3. get : Substituted 1 with 0 &rarr; KILLED<br/>
+4. get : replaced call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::key with receiver &rarr; KILLED<br/>
+5. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::key &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .key(Map.of(&#34;shipmentRef&#34;, AttributeValue.fromS(shipmentRef)))</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_85'/>
+85
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_85'>3</a>
+<span>
+1. get : removed call to java/lang/Boolean::valueOf &rarr; KILLED<br/>
+2. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::consistentRead &rarr; KILLED<br/>
+3. get : replaced call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::consistentRead with receiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .consistentRead(true) // so a GET right after the POST finds it</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_86'/>
+86
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_86'>1</a>
+<span>
+1. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::build &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .build());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_87'/>
+87
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_87'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // not found -&#62; empty map, never null -&#62; 404 later</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_89'/>
+89
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_89'>9</a>
+<span>
+1. get : removed conditional - replaced equality check with true &rarr; SURVIVED<br/>
+2. get : removed call to java/util/Map::isEmpty &rarr; SURVIVED<br/>
+3. get : removed conditional - replaced equality check with false &rarr; SURVIVED<br/>
+4. get : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+5. get : negated conditional &rarr; KILLED<br/>
+6. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemResponse::item &rarr; KILLED<br/>
+7. get : negated conditional &rarr; KILLED<br/>
+8. get : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+9. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemResponse::hasItem &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (!response.hasItem() || response.item().isEmpty()) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_90'/>
+90
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_90'>1</a>
+<span>
+1. get : removed call to java/util/Optional::empty &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return Optional.empty();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_91'/>
+91
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_91'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_92'/>
+92
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_92'>4</a>
+<span>
+1. get : removed call to java/util/Optional::of &rarr; KILLED<br/>
+2. get : removed call to software/amazon/awssdk/services/dynamodb/model/GetItemResponse::item &rarr; KILLED<br/>
+3. get : removed call to de/campusshop/dispatch/repository/DynamoShipmentRepository::toShipment &rarr; KILLED<br/>
+4. get : replaced return value with Optional.empty for de/campusshop/dispatch/repository/DynamoShipmentRepository::get &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return Optional.of(toShipment(response.item()));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_93'/>
+93
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_93'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_94'/>
+94
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_94'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_95'/>
+95
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_95'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_96'/>
+96
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_96'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean manifestExists(String manifestNo) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_97'/>
+97
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_97'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement (Query on manifest-index)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_98'/>
+98
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_98'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // Query the GSI, never Scan (that reads the whole table). limit 1, just need to know if one exists</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_99'/>
+99
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_99'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // note: GSIs are eventually consistent, so two identical POSTs at once could both pass</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_100'/>
+100
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_100'>2</a>
+<span>
+1. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::query &rarr; KILLED<br/>
+2. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest::builder &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        var response = dynamo.query(QueryRequest.builder()</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_101'/>
+101
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_101'>2</a>
+<span>
+1. manifestExists : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName with receiver &rarr; SURVIVED<br/>
+2. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                .tableName(table)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_102'/>
+102
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_102'>2</a>
+<span>
+1. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName &rarr; KILLED<br/>
+2. manifestExists : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName with receiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .indexName(MANIFEST_INDEX)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_103'/>
+103
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_103'>2</a>
+<span>
+1. manifestExists : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression with receiver &rarr; KILLED<br/>
+2. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .keyConditionExpression(&#34;manifestNo = :m&#34;)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_104'/>
+104
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_104'>5</a>
+<span>
+1. manifestExists : Substituted 1 with 0 &rarr; SURVIVED<br/>
+2. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+3. manifestExists : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues with receiver &rarr; KILLED<br/>
+4. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues &rarr; KILLED<br/>
+5. manifestExists : removed call to java/util/Map::of &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                .expressionAttributeValues(Map.of(&#34;:m&#34;, AttributeValue.fromS(manifestNo)))</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_105'/>
+105
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_105'>3</a>
+<span>
+1. manifestExists : removed call to java/lang/Integer::valueOf &rarr; SURVIVED<br/>
+2. manifestExists : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::limit with receiver &rarr; SURVIVED<br/>
+3. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::limit &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                .limit(1)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_106'/>
+106
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_106'>1</a>
+<span>
+1. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::build &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .build());</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_107'/>
+107
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_107'>9</a>
+<span>
+1. manifestExists : Substituted 1 with 0 &rarr; KILLED<br/>
+2. manifestExists : Substituted 0 with 1 &rarr; KILLED<br/>
+3. manifestExists : replaced boolean return with true for de/campusshop/dispatch/repository/DynamoShipmentRepository::manifestExists &rarr; KILLED<br/>
+4. manifestExists : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+5. manifestExists : changed conditional boundary &rarr; KILLED<br/>
+6. manifestExists : removed call to java/lang/Integer::intValue &rarr; KILLED<br/>
+7. manifestExists : negated conditional &rarr; KILLED<br/>
+8. manifestExists : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+9. manifestExists : removed call to software/amazon/awssdk/services/dynamodb/model/QueryResponse::count &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return response.count() &#62; 0;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_108'/>
+108
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_108'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_109'/>
+109
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_109'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_110'/>
+110
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_110'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_111'/>
+111
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_111'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public List&#60;ShipmentItem&#62; listByCarrier(String carrierId) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_112'/>
+112
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_112'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement (Query on carrier-dispatch-index, oldest dispatchDate first)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_113'/>
+113
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_113'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // query carrier index, ascending -&#62; walk every page -&#62; map back</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_114'/>
+114
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_114'>1</a>
+<span>
+1. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest::builder &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        QueryRequest request = QueryRequest.builder()</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_115'/>
+115
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_115'>2</a>
+<span>
+1. listByCarrier : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName with receiver &rarr; SURVIVED<br/>
+2. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                .tableName(table)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_116'/>
+116
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_116'>2</a>
+<span>
+1. listByCarrier : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName with receiver &rarr; KILLED<br/>
+2. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .indexName(CARRIER_DISPATCH_INDEX)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_117'/>
+117
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_117'>2</a>
+<span>
+1. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression &rarr; KILLED<br/>
+2. listByCarrier : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression with receiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .keyConditionExpression(&#34;carrierId = :c&#34;)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_118'/>
+118
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_118'>5</a>
+<span>
+1. listByCarrier : removed call to java/util/Map::of &rarr; SURVIVED<br/>
+2. listByCarrier : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues with receiver &rarr; SURVIVED<br/>
+3. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues &rarr; KILLED<br/>
+4. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+5. listByCarrier : Substituted 1 with 0 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                .expressionAttributeValues(Map.of(&#34;:c&#34;, AttributeValue.fromS(carrierId)))</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_119'/>
+119
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_119'>3</a>
+<span>
+1. listByCarrier : replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::scanIndexForward with receiver &rarr; KILLED<br/>
+2. listByCarrier : removed call to java/lang/Boolean::valueOf &rarr; KILLED<br/>
+3. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::scanIndexForward &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .scanIndexForward(true) // oldest dispatchDate first</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_120'/>
+120
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_120'>1</a>
+<span>
+1. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::build &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .build();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_121'/>
+121
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_121'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_122'/>
+122
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_122'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // one query = one page (max 1MB). paginator fetches the rest so we get everything</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_123'/>
+123
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_123'>4</a>
+<span>
+1. listByCarrier : removed call to software/amazon/awssdk/core/pagination/sync/SdkIterable::stream &rarr; KILLED<br/>
+2. listByCarrier : replaced return value with Collections.emptyList for de/campusshop/dispatch/repository/DynamoShipmentRepository::listByCarrier &rarr; KILLED<br/>
+3. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/paginators/QueryIterable::items &rarr; KILLED<br/>
+4. listByCarrier : removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::queryPaginator &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return dynamo.queryPaginator(request).items().stream()</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_124'/>
+124
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_124'>2</a>
+<span>
+1. listByCarrier : replaced call to java/util/stream/Stream::map with receiver &rarr; KILLED<br/>
+2. listByCarrier : removed call to java/util/stream/Stream::map &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .map(this::toShipment)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_125'/>
+125
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_125'>1</a>
+<span>
+1. listByCarrier : removed call to java/util/stream/Stream::toList &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .toList();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_126'/>
+126
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_126'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_127'/>
+127
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_127'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_128'/>
+128
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_128'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_129'/>
+129
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_129'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void remove(String shipmentRef) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_130'/>
+130
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_130'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement (DeleteItem)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_131'/>
+131
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_131'>2</a>
+<span>
+1. remove : removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest::builder &rarr; KILLED<br/>
+2. remove : removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::deleteItem &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        dynamo.deleteItem(DeleteItemRequest.builder()</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_132'/>
+132
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_132'>2</a>
+<span>
+1. remove : removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::tableName &rarr; KILLED<br/>
+2. remove : replaced call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::tableName with receiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .tableName(table)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_133'/>
+133
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_133'>4</a>
+<span>
+1. remove : removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::key &rarr; KILLED<br/>
+2. remove : removed call to java/util/Map::of &rarr; KILLED<br/>
+3. remove : replaced call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::key with receiver &rarr; KILLED<br/>
+4. remove : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .key(Map.of(&#34;shipmentRef&#34;, AttributeValue.fromS(shipmentRef)))</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_134'/>
+134
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_134'>1</a>
+<span>
+1. remove : removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::build &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .build());</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_135'/>
+135
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_135'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_136'/>
+136
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_136'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_137'/>
+137
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_137'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    // opposite of put()</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_138'/>
+138
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_138'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private ShipmentItem toShipment(Map&#60;String, AttributeValue&#62; item) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_139'/>
+139
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_139'>1</a>
+<span>
+1. toShipment : replaced return value with null for de/campusshop/dispatch/repository/DynamoShipmentRepository::toShipment &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new ShipmentItem(</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_140'/>
+140
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_140'>3</a>
+<span>
+1. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+2. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+3. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.get(&#34;shipmentRef&#34;).s(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_141'/>
+141
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_141'>3</a>
+<span>
+1. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+2. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+3. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.get(&#34;manifestNo&#34;).s(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_142'/>
+142
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_142'>3</a>
+<span>
+1. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+2. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+3. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.get(&#34;carrierId&#34;).s(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_143'/>
+143
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_143'>4</a>
+<span>
+1. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+2. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED<br/>
+3. toShipment : removed call to java/time/LocalDate::parse &rarr; KILLED<br/>
+4. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                LocalDate.parse(item.get(&#34;dispatchDate&#34;).s()),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_144'/>
+144
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_144'>4</a>
+<span>
+1. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+2. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED<br/>
+3. toShipment : removed call to java/time/Instant::parse &rarr; KILLED<br/>
+4. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                Instant.parse(item.get(&#34;registeredAt&#34;).s()),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_145'/>
+145
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_145'>4</a>
+<span>
+1. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED<br/>
+2. toShipment : removed call to de/campusshop/dispatch/model/ShipmentState::valueOf &rarr; KILLED<br/>
+3. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+4. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                ShipmentState.valueOf(item.get(&#34;state&#34;).s()),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_146'/>
+146
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_146'>4</a>
+<span>
+1. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::n &rarr; KILLED<br/>
+2. toShipment : removed call to java/lang/Integer::parseInt &rarr; KILLED<br/>
+3. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+4. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                Integer.parseInt(item.get(&#34;parcelCount&#34;).n()),</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_147'/>
+147
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_147'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                // never via double. dynamo returns 100.00 as &#34;100&#34;, so put the 2dp back</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_148'/>
+148
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_148'>7</a>
+<span>
+1. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+2. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+3. toShipment : replaced call to java/math/BigDecimal::setScale with receiver &rarr; KILLED<br/>
+4. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::n &rarr; KILLED<br/>
+5. toShipment : Substituted 2 with 3 &rarr; KILLED<br/>
+6. toShipment : removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED<br/>
+7. toShipment : removed call to java/math/BigDecimal::setScale &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                new BigDecimal(item.get(&#34;totalCharge&#34;).n()).setScale(2, RoundingMode.HALF_UP),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_149'/>
+149
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_149'>4</a>
+<span>
+1. toShipment : replaced call to java/util/Map::get with argument &rarr; KILLED<br/>
+2. toShipment : removed call to de/campusshop/dispatch/model/ShipmentItem::&#60;init&#62; &rarr; KILLED<br/>
+3. toShipment : removed call to java/util/Map::get &rarr; KILLED<br/>
+4. toShipment : removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.get(&#34;manifestKey&#34;).s());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_150'/>
+150
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_150'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@5086623f_151'/>
+151
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_151'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_49'>49</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_49'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> Removed assignment to member variable dynamo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_50'>50</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_50'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to de/campusshop/dispatch/config/DispatchProperties$Shipments::table &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to de/campusshop/dispatch/config/DispatchProperties::shipments &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> Removed assignment to member variable table &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_57'>57</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_57'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/HashMap::&#60;init&#62; &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_58'>58</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_58'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::shipmentRef &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_59'>59</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_59'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::manifestNo &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_60'>60</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_60'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::carrierId &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_62'>62</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_62'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/time/LocalDate::toString &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::dispatchDate &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_63'>63</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_63'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/time/Instant::toString &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::registeredAt &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_64'>64</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_64'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentState::name &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::state &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_65'>65</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_65'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromN &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/lang/String::valueOf &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::parcelCount &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_67'>67</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_67'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::totalCharge &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromN &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/math/BigDecimal::toPlainString &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_68'>68</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_68'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to java/util/Map::put with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to java/util/Map::put &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::manifestKey &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_72'>72</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_72'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::putItem &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest::builder &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_73'>73</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_73'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::tableName &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::tableName with receiver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_74'>74</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_74'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::item with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::item &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_75'>75</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_75'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::conditionExpression &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::conditionExpression with receiver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_76'>76</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_76'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>put<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/PutItemRequest$Builder::build &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_82'>82</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_82'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::getItem &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest::builder &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_83'>83</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_83'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::tableName &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>get<br/><b>Killed by : </b>none</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::tableName with receiver &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[10],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[10],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[10],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_84'>84</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_84'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to java/util/Map::of &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> Substituted 1 with 0 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::key with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::key &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_85'>85</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_85'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to java/lang/Boolean::valueOf &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::consistentRead &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::consistentRead with receiver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_86'>86</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_86'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemRequest$Builder::build &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_89'>89</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_89'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>get<br/><b>Killed by : </b>none</span></span> removed conditional - replaced equality check with true &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[35],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[35],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[35],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemResponse::item &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>get<br/><b>Killed by : </b>none</span></span> removed call to java/util/Map::isEmpty &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[38],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[38],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[38],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>get<br/><b>Killed by : </b>none</span></span> removed conditional - replaced equality check with false &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[39],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[39],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=get,-methodDesc=(Ljava/lang/String;)Ljava/util/Optional;],-indexes=[39],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>8.<span><b>8</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>9.<span><b>9</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemResponse::hasItem &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_90'>90</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_90'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()]</span></span> removed call to java/util/Optional::empty &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_92'>92</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_92'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Optional::of &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/GetItemResponse::item &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to de/campusshop/dispatch/repository/DynamoShipmentRepository::toShipment &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>get<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced return value with Optional.empty for de/campusshop/dispatch/repository/DynamoShipmentRepository::get &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_100'>100</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_100'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::query &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest::builder &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_101'>101</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_101'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>none</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName with receiver &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[10],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[10],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[10],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_102'>102</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_102'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName with receiver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_103'>103</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_103'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_104'>104</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_104'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>none</span></span> Substituted 1 with 0 &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[26],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[26],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[26],-mutator=org.pitest.mutationtest.engine.gregor.mutators.InlineConstantMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to java/util/Map::of &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_105'>105</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_105'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>none</span></span> removed call to java/lang/Integer::valueOf &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[29],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[29],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[29],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::limit &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>none</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::limit with receiver &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[30],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[30],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=manifestExists,-methodDesc=(Ljava/lang/String;)Z],-indexes=[30],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</li> <li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_106'>106</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_106'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::build &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_107'>107</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_107'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> Substituted 1 with 0 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</span></span> Substituted 0 with 1 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</span></span> replaced boolean return with true for de/campusshop/dispatch/repository/DynamoShipmentRepository::manifestExists &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to java/lang/Integer::intValue &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>8.<span><b>8</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>9.<span><b>9</b><br/><b>Location : </b>manifestExists<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryResponse::count &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_114'>114</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_114'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest::builder &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_115'>115</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_115'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>none</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::tableName with receiver &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[8],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[8],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[8],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_116'>116</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_116'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::indexName &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_117'>117</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_117'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::keyConditionExpression with receiver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_118'>118</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_118'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>none</span></span> removed call to java/util/Map::of &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[22],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[22],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[22],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>none</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::expressionAttributeValues with receiver &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[23],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[23],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.repository.DynamoShipmentRepository,-method=listByCarrier,-methodDesc=(Ljava/lang/String;)Ljava/util/List;],-indexes=[23],-mutator=org.pitest.mutationtest.engine.gregor.mutators.experimental.NakedReceiverMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> Substituted 1 with 0 &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_119'>119</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_119'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::scanIndexForward with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to java/lang/Boolean::valueOf &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::scanIndexForward &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_120'>120</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_120'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/QueryRequest$Builder::build &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_123'>123</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_123'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/core/pagination/sync/SdkIterable::stream &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> replaced return value with Collections.emptyList for de/campusshop/dispatch/repository/DynamoShipmentRepository::listByCarrier &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/paginators/QueryIterable::items &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::queryPaginator &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_124'>124</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_124'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> replaced call to java/util/stream/Stream::map with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to java/util/stream/Stream::map &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_125'>125</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_125'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>listByCarrier<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()]</span></span> removed call to java/util/stream/Stream::toList &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_131'>131</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_131'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest::builder &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/DynamoDbClient::deleteItem &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_132'>132</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_132'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::tableName &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::tableName with receiver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_133'>133</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_133'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::key &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to java/util/Map::of &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> replaced call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::key with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::fromS &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_134'>134</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_134'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>remove<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/DeleteItemRequest$Builder::build &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_139'>139</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_139'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced return value with null for de/campusshop/dispatch/repository/DynamoShipmentRepository::toShipment &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_140'>140</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_140'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_141'>141</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_141'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_142'>142</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_142'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_143'>143</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_143'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to java/time/LocalDate::parse &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_144'>144</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_144'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to java/time/Instant::parse &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_145'>145</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_145'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentState::valueOf &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_146'>146</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_146'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::n &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to java/lang/Integer::parseInt &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_148'>148</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_148'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/math/BigDecimal::setScale with receiver &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::n &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> Substituted 2 with 3 &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/math/BigDecimal::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/math/BigDecimal::setScale &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@5086623f_149'>149</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@5086623f_149'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> replaced call to java/util/Map::get with argument &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()]</span></span> removed call to java/util/Map::get &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>toShipment<br/><b>Killed by : </b>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()]</span></span> removed call to software/amazon/awssdk/services/dynamodb/model/AttributeValue::s &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>CONSTRUCTOR_CALLS</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>EXPERIMENTAL_ARGUMENT_PROPAGATION</li>
+<li class='mutator'>EXPERIMENTAL_BIG_DECIMAL</li>
+<li class='mutator'>EXPERIMENTAL_BIG_INTEGER</li>
+<li class='mutator'>EXPERIMENTAL_MEMBER_VARIABLE</li>
+<li class='mutator'>EXPERIMENTAL_NAKED_RECEIVER</li>
+<li class='mutator'>EXPERIMENTAL_REMOVE_SWITCH_MUTATOR_[0-99]</li>
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INLINE_CONSTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NON_VOID_METHOD_CALLS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+<li class='mutator'>REMOVE_INCREMENTS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getUnknownIsEmpty()] (1 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getPutsBackTheTwoDecimalsDynamoDrops()] (1 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:getIsAConsistentGetItemAndMapsBack()] (11 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:listByCarrierQueriesTheCarrierIndexAscendingAndFollowsEveryPage()] (11 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:putWritesStringsAndNumbersWithTheRightTypes()] (1 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:totalChargeIsWrittenAsPlainStringNotScientific()] (6 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:removeDeletesByPartitionKey()] (4 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestExistsQueriesTheManifestIndex()] (2 ms)</li><li>de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.repository.DynamoShipmentRepositoryTest]/[method:manifestNotThereIsFalse()] (361 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.30.2 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>

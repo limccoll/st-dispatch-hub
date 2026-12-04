@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RestTariffClient.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.client</a> &gt; <span class="el_source">RestTariffClient.java</span></div><h1>RestTariffClient.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.client;
+
+import de.campusshop.dispatch.dto.TariffResponse;
+import de.campusshop.dispatch.mapper.ManifestMapper;
+import de.campusshop.dispatch.model.Tariff;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+
+import java.util.Optional;
+
+/**
+ * Calls the external tariff service ({@code GET {url}/tariffs/{tariffCode}}).
+ *
+ * &lt;p&gt;Base URL and timeouts are already set on the injected {@link RestClient} in
+ * {@link de.campusshop.dispatch.config.TariffClientConfig}.
+ *
+ * &lt;p&gt;TODO (student): implement {@link #findTariff(String)} — see CW2 spec §3.
+ */
+@Component
+// real client for anything except &quot;simulation&quot; (template had havingValue = &quot;rest&quot;).
+// the tariff service uses the same env var with default/marking - if that reached us,
+// no client matched and the app didnt start. SimulationTariffClient has the opposite check
+@ConditionalOnExpression(&quot;'${tariff-service.mode:rest}' != 'simulation'&quot;)
+public class RestTariffClient implements TariffClient {
+
+<span class="fc" id="L31">    private static final Logger log = LoggerFactory.getLogger(RestTariffClient.class);</span>
+
+    private final RestClient restClient;
+    private final ManifestMapper mapper;
+
+<span class="fc" id="L36">    public RestTariffClient(RestClient tariffRestClient, ManifestMapper mapper) {</span>
+<span class="fc" id="L37">        this.restClient = tariffRestClient;</span>
+<span class="fc" id="L38">        this.mapper = mapper;</span>
+<span class="fc" id="L39">    }</span>
+
+    /**
+     * Calls the tariff service and maps the JSON to the internal model. A {@code 404}, a timeout or
+     * any other failure must end as an empty result, never as an exception.
+     */
+    @Override
+    public Optional&lt;Tariff&gt; findTariff(String tariffCode) {
+        // TODO: implement
+        // GET /tariffs/{code}
+        //   200 + all fees  -&gt; Tariff
+        //   missing a fee   -&gt; empty
+        //   404             -&gt; empty (normal, unknown code)
+        //   timeout/5xx     -&gt; empty + warn
+        // never throws, so a tariff problem cant break a registration
+        try {
+            // uri template so the code gets url-encoded
+<span class="fc" id="L56">            TariffResponse response = restClient.get()</span>
+<span class="fc" id="L57">                    .uri(&quot;/tariffs/{tariffCode}&quot;, tariffCode)</span>
+<span class="fc" id="L58">                    .retrieve()</span>
+<span class="fc" id="L59">                    .body(TariffResponse.class);</span>
+
+            // no body or a fee missing -&gt; cant price it -&gt; UNRATED
+            // (otherwise the calculator NPEs and the whole POST is a 500)
+<span class="pc bpc" id="L63" title="2 of 6 branches missed.">            if (response == null || response.baseFee() == null || response.pricePerKg() == null</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">                    || response.fuelSurchargeRate() == null) {</span>
+<span class="fc" id="L65">                log.debug(&quot;Tariff response for tariffCode={} is empty or incomplete&quot;, tariffCode);</span>
+<span class="fc" id="L66">                return Optional.empty();</span>
+            }
+
+            // external dto never leaves the client
+<span class="fc" id="L70">            return Optional.of(mapper.toTariff(response));</span>
+
+<span class="fc" id="L72">        } catch (HttpClientErrorException.NotFound e) {</span>
+            // unknown code is normal, not an error -&gt; UNRATED
+            // debug only, the service logs the UNRATED parcel anyway
+<span class="fc" id="L75">            log.debug(&quot;No tariff for tariffCode={} (404)&quot;, tariffCode);</span>
+<span class="fc" id="L76">            return Optional.empty();</span>
+<span class="fc" id="L77">        } catch (RestClientException e) {</span>
+            // timeout, 5xx, refused, bad json -&gt; all RestClientException
+            // still UNRATED, but warn - the service being down is worth noticing
+<span class="fc" id="L80">            log.warn(&quot;Tariff lookup failed for tariffCode={}: {}&quot;, tariffCode, e.getMessage());</span>
+<span class="fc" id="L81">            return Optional.empty();</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

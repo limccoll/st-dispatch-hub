@@ -1,0 +1,17 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="5 R9 concurrency x100" type="JUnit" factoryName="JUnit">
+    <module name="dispatch-manifest-hub" />
+    <option name="PACKAGE_NAME" value="de.campusshop.dispatch.controller" />
+    <option name="MAIN_CLASS_NAME" value="de.campusshop.dispatch.controller.R9ConcurrencyTest" />
+    <option name="METHOD_NAME" value="" />
+    <option name="TEST_OBJECT" value="class" />
+    <option name="VM_PARAMETERS" value="-ea" />
+    <option name="PARAMETERS" value="" />
+    <option name="TEST_SEARCH_SCOPE">
+      <value defaultName="wholeProject" />
+    </option>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

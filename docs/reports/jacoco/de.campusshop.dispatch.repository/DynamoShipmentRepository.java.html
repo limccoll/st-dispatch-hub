@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DynamoShipmentRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.repository</a> &gt; <span class="el_source">DynamoShipmentRepository.java</span></div><h1>DynamoShipmentRepository.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.repository;
+
+import de.campusshop.dispatch.config.DispatchProperties;
+import de.campusshop.dispatch.model.ShipmentItem;
+import de.campusshop.dispatch.model.ShipmentState;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
+import software.amazon.awssdk.services.dynamodb.model.DeleteItemRequest;
+import software.amazon.awssdk.services.dynamodb.model.GetItemRequest;
+import software.amazon.awssdk.services.dynamodb.model.GetItemResponse;
+import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
+import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * DynamoDB implementation of {@link ShipmentRepository}. The table and both GSIs are pre-created by
+ * the environment; never create them here. Use {@code GetItem} and {@code Query} only — no
+ * {@code Scan}.
+ *
+ * &lt;ul&gt;
+ *   &lt;li&gt;partition key {@code shipmentRef};&lt;/li&gt;
+ *   &lt;li&gt;{@code manifest-index}: partition key {@code manifestNo} (duplicate check);&lt;/li&gt;
+ *   &lt;li&gt;{@code carrier-dispatch-index}: partition key {@code carrierId}, sort key {@code dispatchDate}.&lt;/li&gt;
+ * &lt;/ul&gt;
+ *
+ * &lt;p&gt;TODO (student): implement the five methods — see CW2 spec §4.2 and Appendix D.
+ */
+@Repository
+@Profile(&quot;!inmemory&quot;)
+public class DynamoShipmentRepository implements ShipmentRepository {
+
+    static final String MANIFEST_INDEX = &quot;manifest-index&quot;;
+    static final String CARRIER_DISPATCH_INDEX = &quot;carrier-dispatch-index&quot;;
+
+    private final DynamoDbClient dynamo;
+    private final String table;
+
+<span class="fc" id="L48">    public DynamoShipmentRepository(DynamoDbClient dynamo, DispatchProperties properties) {</span>
+<span class="fc" id="L49">        this.dynamo = dynamo;</span>
+<span class="fc" id="L50">        this.table = properties.shipments().table();</span>
+<span class="fc" id="L51">    }</span>
+
+    @Override
+    public void put(ShipmentItem item) {
+        // TODO: implement (PutItem; write totalCharge with toPlainString())
+        // types as in spec 4.2: S for text, N for numbers
+<span class="fc" id="L57">        Map&lt;String, AttributeValue&gt; attrs = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L58">        attrs.put(&quot;shipmentRef&quot;, AttributeValue.fromS(item.shipmentRef()));</span>
+<span class="fc" id="L59">        attrs.put(&quot;manifestNo&quot;, AttributeValue.fromS(item.manifestNo()));</span>
+<span class="fc" id="L60">        attrs.put(&quot;carrierId&quot;, AttributeValue.fromS(item.carrierId()));</span>
+        // YYYY-MM-DD strings sort like dates, so the carrier index sorts oldest first
+<span class="fc" id="L62">        attrs.put(&quot;dispatchDate&quot;, AttributeValue.fromS(item.dispatchDate().toString()));</span>
+<span class="fc" id="L63">        attrs.put(&quot;registeredAt&quot;, AttributeValue.fromS(item.registeredAt().toString()));</span>
+<span class="fc" id="L64">        attrs.put(&quot;state&quot;, AttributeValue.fromS(item.state().name()));</span>
+<span class="fc" id="L65">        attrs.put(&quot;parcelCount&quot;, AttributeValue.fromN(String.valueOf(item.parcelCount())));</span>
+        // toPlainString so it never goes out as &quot;1E+2&quot; (spec appendix D)
+<span class="fc" id="L67">        attrs.put(&quot;totalCharge&quot;, AttributeValue.fromN(item.totalCharge().toPlainString()));</span>
+<span class="fc" id="L68">        attrs.put(&quot;manifestKey&quot;, AttributeValue.fromS(item.manifestKey()));</span>
+
+        // conditional write (week 8) - never overwrite an existing shipment
+        // if it exists -&gt; exception -&gt; service cleans up s3 and returns 500
+<span class="fc" id="L72">        dynamo.putItem(PutItemRequest.builder()</span>
+<span class="fc" id="L73">                .tableName(table)</span>
+<span class="fc" id="L74">                .item(attrs)</span>
+<span class="fc" id="L75">                .conditionExpression(&quot;attribute_not_exists(shipmentRef)&quot;)</span>
+<span class="fc" id="L76">                .build());</span>
+<span class="fc" id="L77">    }</span>
+
+    @Override
+    public Optional&lt;ShipmentItem&gt; get(String shipmentRef) {
+        // TODO: implement (GetItem)
+<span class="fc" id="L82">        GetItemResponse response = dynamo.getItem(GetItemRequest.builder()</span>
+<span class="fc" id="L83">                .tableName(table)</span>
+<span class="fc" id="L84">                .key(Map.of(&quot;shipmentRef&quot;, AttributeValue.fromS(shipmentRef)))</span>
+<span class="fc" id="L85">                .consistentRead(true) // so a GET right after the POST finds it</span>
+<span class="fc" id="L86">                .build());</span>
+
+        // not found -&gt; empty map, never null -&gt; 404 later
+<span class="pc bpc" id="L89" title="1 of 4 branches missed.">        if (!response.hasItem() || response.item().isEmpty()) {</span>
+<span class="fc" id="L90">            return Optional.empty();</span>
+        }
+<span class="fc" id="L92">        return Optional.of(toShipment(response.item()));</span>
+    }
+
+    @Override
+    public boolean manifestExists(String manifestNo) {
+        // TODO: implement (Query on manifest-index)
+        // Query the GSI, never Scan (that reads the whole table). limit 1, just need to know if one exists
+        // note: GSIs are eventually consistent, so two identical POSTs at once could both pass
+<span class="fc" id="L100">        var response = dynamo.query(QueryRequest.builder()</span>
+<span class="fc" id="L101">                .tableName(table)</span>
+<span class="fc" id="L102">                .indexName(MANIFEST_INDEX)</span>
+<span class="fc" id="L103">                .keyConditionExpression(&quot;manifestNo = :m&quot;)</span>
+<span class="fc" id="L104">                .expressionAttributeValues(Map.of(&quot;:m&quot;, AttributeValue.fromS(manifestNo)))</span>
+<span class="fc" id="L105">                .limit(1)</span>
+<span class="fc" id="L106">                .build());</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        return response.count() &gt; 0;</span>
+    }
+
+    @Override
+    public List&lt;ShipmentItem&gt; listByCarrier(String carrierId) {
+        // TODO: implement (Query on carrier-dispatch-index, oldest dispatchDate first)
+        // query carrier index, ascending -&gt; walk every page -&gt; map back
+<span class="fc" id="L114">        QueryRequest request = QueryRequest.builder()</span>
+<span class="fc" id="L115">                .tableName(table)</span>
+<span class="fc" id="L116">                .indexName(CARRIER_DISPATCH_INDEX)</span>
+<span class="fc" id="L117">                .keyConditionExpression(&quot;carrierId = :c&quot;)</span>
+<span class="fc" id="L118">                .expressionAttributeValues(Map.of(&quot;:c&quot;, AttributeValue.fromS(carrierId)))</span>
+<span class="fc" id="L119">                .scanIndexForward(true) // oldest dispatchDate first</span>
+<span class="fc" id="L120">                .build();</span>
+
+        // one query = one page (max 1MB). paginator fetches the rest so we get everything
+<span class="fc" id="L123">        return dynamo.queryPaginator(request).items().stream()</span>
+<span class="fc" id="L124">                .map(this::toShipment)</span>
+<span class="fc" id="L125">                .toList();</span>
+    }
+
+    @Override
+    public void remove(String shipmentRef) {
+        // TODO: implement (DeleteItem)
+<span class="fc" id="L131">        dynamo.deleteItem(DeleteItemRequest.builder()</span>
+<span class="fc" id="L132">                .tableName(table)</span>
+<span class="fc" id="L133">                .key(Map.of(&quot;shipmentRef&quot;, AttributeValue.fromS(shipmentRef)))</span>
+<span class="fc" id="L134">                .build());</span>
+<span class="fc" id="L135">    }</span>
+
+    // opposite of put()
+    private ShipmentItem toShipment(Map&lt;String, AttributeValue&gt; item) {
+<span class="fc" id="L139">        return new ShipmentItem(</span>
+<span class="fc" id="L140">                item.get(&quot;shipmentRef&quot;).s(),</span>
+<span class="fc" id="L141">                item.get(&quot;manifestNo&quot;).s(),</span>
+<span class="fc" id="L142">                item.get(&quot;carrierId&quot;).s(),</span>
+<span class="fc" id="L143">                LocalDate.parse(item.get(&quot;dispatchDate&quot;).s()),</span>
+<span class="fc" id="L144">                Instant.parse(item.get(&quot;registeredAt&quot;).s()),</span>
+<span class="fc" id="L145">                ShipmentState.valueOf(item.get(&quot;state&quot;).s()),</span>
+<span class="fc" id="L146">                Integer.parseInt(item.get(&quot;parcelCount&quot;).n()),</span>
+                // never via double. dynamo returns 100.00 as &quot;100&quot;, so put the 2dp back
+<span class="fc" id="L148">                new BigDecimal(item.get(&quot;totalCharge&quot;).n()).setScale(2, RoundingMode.HALF_UP),</span>
+<span class="fc" id="L149">                item.get(&quot;manifestKey&quot;).s());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

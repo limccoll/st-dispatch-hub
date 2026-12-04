@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProblemReportAdvice.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">dispatch-manifest-hub</a> &gt; <a href="index.source.html" class="el_package">de.campusshop.dispatch.controller</a> &gt; <span class="el_source">ProblemReportAdvice.java</span></div><h1>ProblemReportAdvice.java</h1><pre class="source lang-java linenums">package de.campusshop.dispatch.controller;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.exc.MismatchedInputException;
+import de.campusshop.dispatch.dto.ProblemReport;
+import de.campusshop.dispatch.exception.DuplicateManifestException;
+import de.campusshop.dispatch.exception.ManifestValidationException;
+import de.campusshop.dispatch.exception.ShipmentNotFoundException;
+import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import java.time.Clock;
+import java.util.List;
+
+/**
+ * Turns every failure into a {@link ProblemReport} with a stable {@code errorCode}.
+ */
+@RestControllerAdvice
+public class ProblemReportAdvice {
+
+<span class="fc" id="L34">    private static final Logger log = LoggerFactory.getLogger(ProblemReportAdvice.class);</span>
+
+    private final Clock clock;
+
+<span class="fc" id="L38">    public ProblemReportAdvice(Clock clock) {</span>
+<span class="fc" id="L39">        this.clock = clock;</span>
+<span class="fc" id="L40">    }</span>
+
+    @ExceptionHandler(ManifestValidationException.class)
+    ResponseEntity&lt;ProblemReport&gt; invalid(ManifestValidationException ex, HttpServletRequest request) {
+<span class="fc" id="L44">        return report(HttpStatus.BAD_REQUEST, &quot;VALIDATION_FAILED&quot;, ex.getMessage(), request, ex.violations());</span>
+    }
+
+    /** Well-formed JSON with a value of the wrong type, e.g. a dispatchDate that is not a date. */
+    @ExceptionHandler(MismatchedInputException.class)
+    ResponseEntity&lt;ProblemReport&gt; mismatched(MismatchedInputException ex, HttpServletRequest request) {
+        // no field path = the whole body is wrong, not one field
+        // e.g. &quot;{...} {}&quot; or a top level [] -&gt; not a manifest at all -&gt; MALFORMED
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (ex.getPath().isEmpty()) {</span>
+<span class="fc" id="L53">            return report(HttpStatus.BAD_REQUEST, &quot;MALFORMED_MANIFEST&quot;, &quot;Manifest is not valid JSON&quot;, request, List.of());</span>
+        }
+        // getPathReference() showed java class names, so build parcels[0].weightKg instead
+<span class="fc" id="L56">        StringBuilder field = new StringBuilder();</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        for (JsonMappingException.Reference ref : ex.getPath()) {</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">            if (ref.getFieldName() != null) {</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">                if (!field.isEmpty()) {</span>
+<span class="fc" id="L60">                    field.append('.');</span>
+                }
+<span class="fc" id="L62">                field.append(ref.getFieldName());</span>
+            } else {
+<span class="fc" id="L64">                field.append('[').append(ref.getIndex()).append(']');</span>
+            }
+<span class="fc" id="L66">        }</span>
+<span class="fc" id="L67">        return report(HttpStatus.BAD_REQUEST, &quot;VALIDATION_FAILED&quot;, &quot;Manifest field has the wrong type&quot;, request,</span>
+<span class="fc" id="L68">                List.of(field + &quot;: wrong type&quot;));</span>
+    }
+
+    /** Not readable as JSON at all, e.g. a truncated body. */
+    @ExceptionHandler(JsonProcessingException.class)
+    ResponseEntity&lt;ProblemReport&gt; malformed(JsonProcessingException ex, HttpServletRequest request) {
+<span class="fc" id="L74">        return report(HttpStatus.BAD_REQUEST, &quot;MALFORMED_MANIFEST&quot;, &quot;Manifest is not valid JSON&quot;, request, List.of());</span>
+    }
+
+    // no body at all -&gt; spring rejects it before the controller runs
+    // without this it ended up as a 500, spec wants 400 MALFORMED_MANIFEST
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity&lt;ProblemReport&gt; unreadable(HttpMessageNotReadableException ex, HttpServletRequest request) {
+<span class="fc" id="L81">        return report(HttpStatus.BAD_REQUEST, &quot;MALFORMED_MANIFEST&quot;, &quot;Manifest is missing or not valid JSON&quot;, request, List.of());</span>
+    }
+
+    @ExceptionHandler(DuplicateManifestException.class)
+    ResponseEntity&lt;ProblemReport&gt; duplicate(DuplicateManifestException ex, HttpServletRequest request) {
+<span class="fc" id="L86">        return report(HttpStatus.CONFLICT, &quot;DUPLICATE_MANIFEST&quot;, ex.getMessage(), request, List.of());</span>
+    }
+
+    @ExceptionHandler(ShipmentNotFoundException.class)
+    ResponseEntity&lt;ProblemReport&gt; notFound(ShipmentNotFoundException ex, HttpServletRequest request) {
+<span class="fc" id="L91">        return report(HttpStatus.NOT_FOUND, &quot;SHIPMENT_NOT_FOUND&quot;, ex.getMessage(), request, List.of());</span>
+    }
+
+    /** Requests Spring rejects before a controller runs (unknown path, wrong method or media type). */
+    // + not-acceptable: Accept: application/xml used to get logged as an ERROR
+    @ExceptionHandler({NoResourceFoundException.class, HttpRequestMethodNotSupportedException.class,
+            HttpMediaTypeNotSupportedException.class, HttpMediaTypeNotAcceptableException.class})
+    ResponseEntity&lt;ProblemReport&gt; rejected(Exception ex, HttpServletRequest request) {
+<span class="nc" id="L99">        HttpStatusCode status = ((ErrorResponse) ex).getStatusCode();</span>
+<span class="nc" id="L100">        return report(status, &quot;REQUEST_REJECTED&quot;, ex.getMessage(), request, List.of());</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    ResponseEntity&lt;ProblemReport&gt; unexpected(Exception ex, HttpServletRequest request) {
+<span class="fc" id="L105">        log.error(&quot;Unexpected failure on {} {}&quot;, request.getMethod(), request.getRequestURI(), ex);</span>
+<span class="fc" id="L106">        return report(HttpStatus.INTERNAL_SERVER_ERROR, &quot;INTERNAL_ERROR&quot;, &quot;Unexpected server error&quot;, request, List.of());</span>
+    }
+
+    private ResponseEntity&lt;ProblemReport&gt; report(HttpStatusCode status, String errorCode, String detail,
+                                                 HttpServletRequest request, List&lt;String&gt; violations) {
+<span class="fc" id="L111">        return ResponseEntity.status(status)</span>
+<span class="fc" id="L112">                .body(new ProblemReport(errorCode, detail, clock.instant(), request.getRequestURI(), violations));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ManifestMapper.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package de.campusshop.dispatch.mapper;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.dto.ParcelCharge;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.dto.ShipmentRecord;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.dto.ShipmentSummary;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.dto.TariffResponse;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.model.RatedParcel;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.model.ShipmentItem;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import de.campusshop.dispatch.model.Tariff;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import org.springframework.stereotype.Component;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Converts between the external tariff JSON, the internal model and the response DTOs.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;p&#62;TODO (student): implement the four methods &#8212; see CW2 spec &#167;2.2 for the response shapes.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>@Component</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class ManifestMapper {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** External tariff JSON to the internal {@link Tariff}. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public Tariff toTariff(TariffResponse response) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // our own Tariff, not the external dto. transitDays isnt needed for pricing</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_26'/>
+26
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_26'>1</a>
+<span>
+1. toTariff : replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toTariff &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new Tariff(</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_27'>1</a>
+<span>
+1. toTariff : removed call to de/campusshop/dispatch/dto/TariffResponse::tariffCode &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                response.tariffCode(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_28'/>
+28
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_28'>1</a>
+<span>
+1. toTariff : removed call to de/campusshop/dispatch/dto/TariffResponse::serviceName &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                response.serviceName(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_29'/>
+29
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_29'>1</a>
+<span>
+1. toTariff : removed call to de/campusshop/dispatch/dto/TariffResponse::baseFee &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                response.baseFee(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_30'>1</a>
+<span>
+1. toTariff : removed call to de/campusshop/dispatch/dto/TariffResponse::pricePerKg &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                response.pricePerKg(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_31'/>
+31
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_31'>2</a>
+<span>
+1. toTariff : removed call to de/campusshop/dispatch/dto/TariffResponse::fuelSurchargeRate &rarr; KILLED<br/>
+2. toTariff : removed call to de/campusshop/dispatch/model/Tariff::&#60;init&#62; &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                response.fuelSurchargeRate());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** One priced parcel. For an UNRATED parcel all tariff fields and the charge are null. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public ParcelCharge toParcelCharge(RatedParcel parcel) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_37'/>
+37
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_37'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::tariff &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        Tariff tariff = parcel.tariff();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // UNRATED: parcel is kept (spec 3.4), price fields are null (not 0)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_40'>3</a>
+<span>
+1. toParcelCharge : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+2. toParcelCharge : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+3. toParcelCharge : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (tariff == null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_41'/>
+41
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_41'>1</a>
+<span>
+1. toParcelCharge : replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toParcelCharge &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return new ParcelCharge(</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_42'/>
+42
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_42'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::parcelNo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                    parcel.parcelNo(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_43'/>
+43
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_43'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::tariffCode &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                    parcel.tariffCode(),</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    null,</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_45'/>
+45
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_45'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::weightKg &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                    parcel.weightKg(),</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    null,</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    null,</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    null,</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    null,</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_50'/>
+50
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_50'>2</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::rating &rarr; KILLED<br/>
+2. toParcelCharge : removed call to de/campusshop/dispatch/dto/ParcelCharge::&#60;init&#62; &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                    parcel.rating());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_53'/>
+53
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_53'>1</a>
+<span>
+1. toParcelCharge : replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toParcelCharge &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new ParcelCharge(</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_54'/>
+54
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_54'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::parcelNo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                parcel.parcelNo(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_55'/>
+55
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_55'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::tariffCode &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                parcel.tariffCode(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_56'/>
+56
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_56'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/Tariff::serviceName &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                tariff.serviceName(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_57'/>
+57
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_57'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::weightKg &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                parcel.weightKg(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_58'/>
+58
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_58'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/Tariff::baseFee &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                tariff.baseFee(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_59'/>
+59
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_59'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/Tariff::pricePerKg &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                tariff.pricePerKg(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_60'/>
+60
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_60'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/Tariff::fuelSurchargeRate &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                tariff.fuelSurchargeRate(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_61'/>
+61
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_61'>1</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::charge &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                parcel.charge(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_62'/>
+62
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_62'>2</a>
+<span>
+1. toParcelCharge : removed call to de/campusshop/dispatch/model/RatedParcel::rating &rarr; KILLED<br/>
+2. toParcelCharge : removed call to de/campusshop/dispatch/dto/ParcelCharge::&#60;init&#62; &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                parcel.rating());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** The full registration response: the stored item plus every priced parcel. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public ShipmentRecord toRecord(ShipmentItem item, List&#60;RatedParcel&#62; parcels) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // keeps manifest order</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_69'/>
+69
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_69'>1</a>
+<span>
+1. toRecord : removed call to java/util/List::stream &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        List&#60;ParcelCharge&#62; parcelCharges = parcels.stream()</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_70'/>
+70
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_70'>2</a>
+<span>
+1. toRecord : removed call to java/util/stream/Stream::map &rarr; KILLED<br/>
+2. toRecord : replaced call to java/util/stream/Stream::map with receiver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .map(this::toParcelCharge)</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_71'/>
+71
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_71'>1</a>
+<span>
+1. toRecord : removed call to java/util/stream/Stream::toList &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                .toList();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_72'/>
+72
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_72'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_73'/>
+73
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_73'>1</a>
+<span>
+1. toRecord : replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toRecord &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new ShipmentRecord(</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_74'/>
+74
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_74'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::shipmentRef &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.shipmentRef(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_75'/>
+75
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_75'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::manifestNo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.manifestNo(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_76'/>
+76
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_76'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::carrierId &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.carrierId(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_77'/>
+77
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_77'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::dispatchDate &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                item.dispatchDate(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_78'/>
+78
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_78'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::registeredAt &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.registeredAt(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_79'/>
+79
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_79'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::state &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.state(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_80'/>
+80
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_80'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::parcelCount &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.parcelCount(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_81'/>
+81
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_81'>1</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::totalCharge &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.totalCharge(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_82'/>
+82
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_82'>2</a>
+<span>
+1. toRecord : removed call to de/campusshop/dispatch/dto/ShipmentRecord::&#60;init&#62; &rarr; KILLED<br/>
+2. toRecord : removed call to de/campusshop/dispatch/model/ShipmentItem::manifestKey &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.manifestKey(),</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_83'/>
+83
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_83'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                parcelCharges);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_84'/>
+84
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_84'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_85'/>
+85
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_85'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** The stored item as returned by the read endpoints (no parcels). */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_87'/>
+87
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_87'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public ShipmentSummary toSummary(ShipmentItem item) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // TODO: implement</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_89'/>
+89
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_89'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // dynamo doesnt store parcels, so the summary is the record minus parcels</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_90'/>
+90
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_90'>1</a>
+<span>
+1. toSummary : replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toSummary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new ShipmentSummary(</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_91'/>
+91
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_91'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::shipmentRef &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.shipmentRef(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_92'/>
+92
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_92'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::manifestNo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.manifestNo(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_93'/>
+93
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_93'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::carrierId &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.carrierId(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_94'/>
+94
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_94'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::dispatchDate &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.dispatchDate(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_95'/>
+95
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_95'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::registeredAt &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.registeredAt(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_96'/>
+96
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_96'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::state &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.state(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_97'/>
+97
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_97'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::parcelCount &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.parcelCount(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_98'/>
+98
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_98'>1</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::totalCharge &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.totalCharge(),</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_99'/>
+99
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_99'>2</a>
+<span>
+1. toSummary : removed call to de/campusshop/dispatch/model/ShipmentItem::manifestKey &rarr; KILLED<br/>
+2. toSummary : removed call to de/campusshop/dispatch/dto/ShipmentSummary::&#60;init&#62; &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                item.manifestKey());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_100'/>
+100
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_100'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_101'/>
+101
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_101'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_26'>26</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_26'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toTariff<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()]</span></span> replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toTariff &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toTariff<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()]</span></span> removed call to de/campusshop/dispatch/dto/TariffResponse::tariffCode &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_28'>28</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_28'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toTariff<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()]</span></span> removed call to de/campusshop/dispatch/dto/TariffResponse::serviceName &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_29'>29</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_29'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toTariff<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()]</span></span> removed call to de/campusshop/dispatch/dto/TariffResponse::baseFee &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toTariff<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()]</span></span> removed call to de/campusshop/dispatch/dto/TariffResponse::pricePerKg &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_31'>31</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_31'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toTariff<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()]</span></span> removed call to de/campusshop/dispatch/dto/TariffResponse::fuelSurchargeRate &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toTariff<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()]</span></span> removed call to de/campusshop/dispatch/model/Tariff::&#60;init&#62; &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_37'>37</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_37'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::tariff &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_41'>41</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_41'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()]</span></span> replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toParcelCharge &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_42'>42</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_42'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::parcelNo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_43'>43</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_43'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::tariffCode &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_45'>45</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_45'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::weightKg &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_50'>50</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_50'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::rating &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()]</span></span> removed call to de/campusshop/dispatch/dto/ParcelCharge::&#60;init&#62; &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_53'>53</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_53'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toParcelCharge &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_54'>54</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_54'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::parcelNo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_55'>55</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_55'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>none</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::tariffCode &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[51],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[51],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[51],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</li> <li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:unknownTariffLeavesTheParcelUnrated()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:archivesBeforePricingAndIndexesLast()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_56'>56</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_56'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed call to de/campusshop/dispatch/model/Tariff::serviceName &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_57'>57</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_57'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>none</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::weightKg &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[59],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[59],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[59],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</li> <li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:unknownTariffLeavesTheParcelUnrated()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:archivesBeforePricingAndIndexesLast()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_58'>58</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_58'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed call to de/campusshop/dispatch/model/Tariff::baseFee &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_59'>59</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_59'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>none</span></span> removed call to de/campusshop/dispatch/model/Tariff::pricePerKg &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[67],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[67],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[67],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</li> <li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:unknownTariffLeavesTheParcelUnrated()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:archivesBeforePricingAndIndexesLast()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_60'>60</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_60'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>none</span></span> removed call to de/campusshop/dispatch/model/Tariff::fuelSurchargeRate &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[71],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[71],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toParcelCharge,-methodDesc=(Lde/campusshop/dispatch/model/RatedParcel;)Lde/campusshop/dispatch/dto/ParcelCharge;],-indexes=[71],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</li> <li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:unknownTariffLeavesTheParcelUnrated()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:archivesBeforePricingAndIndexesLast()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_61'>61</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_61'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::charge &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_62'>62</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_62'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed call to de/campusshop/dispatch/model/RatedParcel::rating &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toParcelCharge<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()]</span></span> removed call to de/campusshop/dispatch/dto/ParcelCharge::&#60;init&#62; &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_69'>69</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_69'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to java/util/List::stream &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_70'>70</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_70'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to java/util/stream/Stream::map &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> replaced call to java/util/stream/Stream::map with receiver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_71'>71</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_71'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to java/util/stream/Stream::toList &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_73'>73</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_73'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toRecord &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_74'>74</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_74'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::shipmentRef &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_75'>75</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_75'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::manifestNo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_76'>76</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_76'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::carrierId &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_77'>77</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_77'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>none</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::dispatchDate &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toRecord,-methodDesc=(Lde/campusshop/dispatch/model/ShipmentItem;Ljava/util/List;)Lde/campusshop/dispatch/dto/ShipmentRecord;],-indexes=[33],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toRecord,-methodDesc=(Lde/campusshop/dispatch/model/ShipmentItem;Ljava/util/List;)Lde/campusshop/dispatch/dto/ShipmentRecord;],-indexes=[33],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=de.campusshop.dispatch.mapper.ManifestMapper,-method=toRecord,-methodDesc=(Lde/campusshop/dispatch/model/ShipmentItem;Ljava/util/List;)Lde/campusshop/dispatch/dto/ShipmentRecord;],-indexes=[33],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:tariffServiceDownMeansEveryParcelUnratedButStillRegistered()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:unknownTariffLeavesTheParcelUnrated()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:archivesBeforePricingAndIndexesLast()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()]</li> <li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:allUnratedTotalIsZero()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()]</li> <li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_78'>78</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_78'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::registeredAt &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_79'>79</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_79'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::state &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_80'>80</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_80'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:tariffServiceDownMeansEveryParcelUnratedButStillRegistered()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::parcelCount &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_81'>81</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_81'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::totalCharge &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_82'>82</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_82'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to de/campusshop/dispatch/dto/ShipmentRecord::&#60;init&#62; &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toRecord<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::manifestKey &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_90'>90</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_90'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> replaced return value with null for de/campusshop/dispatch/mapper/ManifestMapper::toSummary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_91'>91</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_91'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::shipmentRef &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_92'>92</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_92'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::manifestNo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_93'>93</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_93'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::carrierId &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_94'>94</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_94'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::dispatchDate &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_95'>95</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_95'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::registeredAt &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_96'>96</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_96'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::state &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_97'>97</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_97'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::parcelCount &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_98'>98</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_98'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::totalCharge &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2f60cbf2_99'>99</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2f60cbf2_99'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/model/ShipmentItem::manifestKey &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>toSummary<br/><b>Killed by : </b>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()]</span></span> removed call to de/campusshop/dispatch/dto/ShipmentSummary::&#60;init&#62; &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>CONSTRUCTOR_CALLS</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>EXPERIMENTAL_ARGUMENT_PROPAGATION</li>
+<li class='mutator'>EXPERIMENTAL_BIG_DECIMAL</li>
+<li class='mutator'>EXPERIMENTAL_BIG_INTEGER</li>
+<li class='mutator'>EXPERIMENTAL_MEMBER_VARIABLE</li>
+<li class='mutator'>EXPERIMENTAL_NAKED_RECEIVER</li>
+<li class='mutator'>EXPERIMENTAL_REMOVE_SWITCH_MUTATOR_[0-99]</li>
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INLINE_CONSTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NON_VOID_METHOD_CALLS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+<li class='mutator'>REMOVE_INCREMENTS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:ratedParcelCarriesTariffFieldsAndCharge()] (0 ms)</li><li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:recordHasItemFieldsAndParcelsInOrder()] (5 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:unknownTariffLeavesTheParcelUnrated()] (4 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:archivesBeforePricingAndIndexesLast()] (7 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:smallestWeightIsPricedEndToEnd()] (8 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:registersArchivesAndIndexesAShipment()] (8 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:carrierListIsOldestDispatchDateFirst()] (13 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:duplicateManifestIsAConflict()] (16 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:registerReadListAndDelete()] (45 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:unknownTariffCodeIsKeptAsUnrated()] (248 ms)</li><li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:summaryIsTheItemWithoutParcels()] (0 ms)</li><li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:tariffResponseMapsToInternalTariff()] (0 ms)</li><li>de.campusshop.dispatch.client.RestTariffClientTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.client.RestTariffClientTest]/[method:ok200IsMappedToTheInternalTariff()] (15 ms)</li><li>de.campusshop.dispatch.service.ShipmentRegistrationServiceTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.service.ShipmentRegistrationServiceTest]/[method:tariffServiceDownMeansEveryParcelUnratedButStillRegistered()] (3 ms)</li><li>de.campusshop.dispatch.controller.ShipmentApiIntegrationTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.controller.ShipmentApiIntegrationTest]/[method:allUnratedTotalIsZero()] (32 ms)</li><li>de.campusshop.dispatch.mapper.ManifestMapperTest.[engine:junit-jupiter]/[class:de.campusshop.dispatch.mapper.ManifestMapperTest]/[method:unratedParcelHasNullTariffFieldsButKeepsCodeAndWeight()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.30.2 <a href='https://github.com/sponsors/hcoles'>support</a>
+
+</body>
+</html>
